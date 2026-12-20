@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>三份资料，三种表面处理 · NovaLabs Data 模拟校对</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf9f4;--ink:#172b30;--sub:#445d64;--line:#c6d0cc;--rust:#943917;--teal:#00604f;--tint:#e5f2eb}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1032px;margin:auto;padding-inline:36px}
+header>div,footer>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;color:var(--sub);font-size:13px}
+header>div{border-bottom:1px solid var(--line);padding:22px 0 15px}
+header strong{font-size:13px;color:var(--teal);letter-spacing:.14em}
+h1,h2,p{margin:0} h1{font:600 clamp(26px,4.5vw,48px)/1.3 Georgia,"Songti SC","SimSun",serif;margin:31px 0 8px}
+.lead{color:var(--sub)} h2{font-size:20px;line-height:1.45} h2 span{font:600 13px/1.4 Consolas,monospace;color:var(--teal);margin-right:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:20px 46px;margin:26px 0 15px}
+.pair section,.pair article{min-width:0;border-top:2px solid var(--ink);padding-top:14px}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+li>b{font:600 19px/1 Georgia,serif;color:var(--rust);text-align:center;min-width:24px}
+small{display:block;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+samp{font:600 17px/1.4 ui-monospace,Consolas,monospace}
+.notice{border-left:4px solid var(--teal);background:var(--tint);padding:12px 16px;margin-top:16px}
+.notice strong{color:var(--teal);font-size:18px}
+.verdict{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:16px 0 6px}
+.verdict strong{font-size:clamp(20px,3.5vw,34px);color:var(--teal)}
+.verdict strong:first-child{color:var(--rust)}
+.verdict span{font-size:20px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+td,th{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);font-weight:500}
+thead th{font-size:14px;color:var(--sub);font-weight:600}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td:nth-child(3){font-weight:700}
+.decision tr:first-child td:last-child{color:var(--rust)} .decision tr:last-child td:last-child{color:var(--teal)}
+.notes,.pair article p{font-size:15px;color:var(--sub);line-height:1.7}
+summary{font-weight:650;color:var(--teal);cursor:pointer;padding:11px 0}
+summary:focus-visible,pre:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+details{border-bottom:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;font-size:13px;background:#eff2ec;color:var(--ink);line-height:1.5}
+.checks{padding-top:6px} .pair article{border-top:1px solid var(--line)}
+.pair article h2{font-size:18px;margin-bottom:8px} .pair article small{margin-top:8px}
+.ratio{padding-top:16px;margin-top:24px;border-top:2px solid var(--ink)}
+.ratio h2{margin-bottom:9px} .ratio p+p{margin-top:7px}
+.ledger{font-size:14px} .ledger th span{color:var(--sub);font-size:12px;display:inline-block;min-width:2em}
+.ledger td:nth-child(3){font-weight:500}tfoot th,tfoot td{font-weight:700}
+footer>div{padding:18px 0 34px}
+@media(max-width:720px){
+ header,main,footer{padding-inline:16px}header>div{padding:14px 0 10px;font-size:12px}header strong{font-size:11px;letter-spacing:.055em}
+ h1{margin-top:19px;font-size:clamp(23px,6.4vw,32px)}body{font-size:15px}.lead{font-size:14px}
+ .pair{grid-template-columns:minmax(0,1fr);margin:16px 0 7px;gap:16px}.pair section,.pair article{padding-top:9px}
+ h2,.pair article h2{font-size:17px}ul{margin-top:2px}li{padding:6px 0;gap:8px}
+ small{font-size:12px}samp{font-size:15px}.notice{padding:8px 11px;margin-top:9px}.notice strong{font-size:16px}
+ .verdict{margin:7px 0 3px}.verdict strong{font-size:22px}.pair article p,.notes{font-size:14px}
+ table{margin:6px 0 9px;font-size:14px}td,th{padding:6px 2px}thead th{font-size:13px}
+ .ledger,.ledger thead th{font-size:12px}.ledger th span{min-width:1.75em}.ratio{margin-top:18px}
+}
+@media print{body{background:white}summary{color:var(--ink)}li,tr,.pair article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><strong>NOVALABS DATA</strong><span>模拟校对 · AI 辅助 · 未获派</span></div></header>
+<main>
+<h1>三份资料，三种表面处理</h1>
+<p class="lead">三处取值有冲突。第二次只加邮件指令。</p>
+<div class="pair">
+<section aria-labelledby="evidence">
+<h2 id="evidence"><span>01</span>三条原文与出处</h2>
+<ul><li><b>A</b><div><samp>表面处理: ENIG</samp><small>A.pdf / p1 / Note 2</small></div></li><li><b>B</b><div><samp>finish: OSP</samp><small>B.json / finish / line 4</small></div></li><li><b>D</b><div><samp>表面处理: HASL</samp><small>D.txt / line 7</small></div></li></ul>
+<div class="notice"><small>第二次新增 · 已确认的邮件指令</small><strong>“表面处理以文件D为准”</strong><small>C.eml / message 3 / paragraph 2</small></div>
+</section>
+<section aria-labelledby="resolution">
+<h2 id="resolution"><span>02</span>指令改变取值，冲突仍有记录</h2>
+<div class="verdict"><strong>留空待复核</strong><span aria-hidden="true">→</span><strong>采用 HASL</strong></div>
+<table class="decision" aria-label="表面处理的预设答案与两次实测输出">
+<thead><tr><th scope="col">条件</th><th scope="col">标准答案</th><th scope="col">实测值</th><th scope="col">状态</th></tr></thead>
+<tbody><tr><th scope="row">无指令</th><td>留空</td><td>留空</td><td>待复核</td></tr><tr><th scope="row">指定 D</th><td>HASL</td><td>HASL</td><td>已确认</td></tr></tbody></table>
+<p class="notes">第一次没有优先依据，取值留空。第二次按邮件指向的 D.txt 第 7 行取值。两次都保留三条原文和冲突标记。</p>
+<p class="notes">三条摘录有 6 种排列。每种都测一次有指令、一次无指令，共 12 次，均符合预设答案。</p>
+</section>
+</div>
+<details><summary>核对原始输入、标准答案和输出摘录</summary>
+<p class="notes">两次共用下列三条输入。来源序号从 0 开始，空值写作 null。输出只列本次比较的字段。</p>
+<pre tabindex="0" aria-label="两次对照的 JSON 摘录">{
+  &quot;entries&quot;: [
+    {
+      &quot;doc&quot;: &quot;A&quot;,
+      &quot;item&quot;: &quot;表面处理&quot;,
+      &quot;value&quot;: &quot;ENIG&quot;,
+      &quot;quote&quot;: &quot;表面处理: ENIG&quot;,
+      &quot;source&quot;: &quot;A.pdf / p1 / Note 2&quot;,
+      &quot;status&quot;: &quot;confirmed&quot;
+    },
+    {
+      &quot;doc&quot;: &quot;B&quot;,
+      &quot;item&quot;: &quot;finish&quot;,
+      &quot;value&quot;: &quot;OSP&quot;,
+      &quot;quote&quot;: &quot;finish: OSP&quot;,
+      &quot;source&quot;: &quot;B.json / finish / line 4&quot;,
+      &quot;status&quot;: &quot;confirmed&quot;
+    },
+    {
+      &quot;doc&quot;: &quot;D&quot;,
+      &quot;item&quot;: &quot;表面处理&quot;,
+      &quot;value&quot;: &quot;HASL&quot;,
+      &quot;quote&quot;: &quot;表面处理: HASL&quot;,
+      &quot;source&quot;: &quot;D.txt / line 7&quot;,
+      &quot;status&quot;: &quot;confirmed&quot;
+    }
+  ],
+  &quot;runs&quot;: [
+    {
+      &quot;instructions&quot;: [],
+      &quot;expected&quot;: {
+        &quot;表面处理&quot;: null
+      },
+      &quot;actual&quot;: {
+        &quot;item&quot;: &quot;表面处理&quot;,
+        &quot;status&quot;: &quot;needs_review&quot;,
+        &quot;value&quot;: null,
+        &quot;conflict&quot;: true,
+        &quot;variants&quot;: [
+          &quot;ENIG&quot;,
+          &quot;HASL&quot;,
+          &quot;OSP&quot;
+        ],
+        &quot;resolved_by_reference&quot;: false,
+        &quot;reasons&quot;: [
+          &quot;多处取值不一致&quot;
+        ]
+      },
+      &quot;source_indices&quot;: [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      &quot;instructions&quot;: [
+        {
+          &quot;doc&quot;: &quot;C&quot;,
+          &quot;item&quot;: &quot;表面处理&quot;,
+          &quot;source_type&quot;: &quot;email&quot;,
+          &quot;source&quot;: &quot;C.eml / message 3 / paragraph 2&quot;,
+          &quot;target&quot;: &quot;D&quot;,
+          &quot;quote&quot;: &quot;表面处理以文件D为准&quot;,
+          &quot;status&quot;: &quot;confirmed&quot;
+        }
+      ],
+      &quot;expected&quot;: {
+        &quot;表面处理&quot;: &quot;HASL&quot;
+      },
+      &quot;actual&quot;: {
+        &quot;item&quot;: &quot;表面处理&quot;,
+        &quot;status&quot;: &quot;confirmed&quot;,
+        &quot;value&quot;: &quot;HASL&quot;,
+        &quot;conflict&quot;: true,
+        &quot;variants&quot;: [
+          &quot;ENIG&quot;,
+          &quot;HASL&quot;,
+          &quot;OSP&quot;
+        ],
+        &quot;resolved_by_reference&quot;: true,
+        &quot;reasons&quot;: []
+      },
+      &quot;source_indices&quot;: [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}</pre></details>
+<div class="pair checks">
+<article><h2>只说“请优先考虑D”会怎样？</h2>
+<p>第 08 组也提到 D，措辞却没有明确指定依据。标准答案要求人工复核。实测取值留空，进入复核队列。</p>
+<small>C.eml / message 3 / paragraph 2</small></article>
+<article><h2>保留两位小数，会漏掉什么？</h2>
+<p>第 14 组中，按 1 mil = 0.0254 mm 换算，D 的 63 mil 等于 1.6002 mm，与 A 的 1.6 mm 不同。两者保留两位小数都显示为 1.60 mm。标准答案与实测均保留冲突，值留空。</p>
+<small>A.pdf / p1 / Note 2　·　D.txt / line 7</small></article>
+</div>
+<p class="notes notice"><b>版本校验加测</b>　给三条摘录都标上 v1，指定 D 的邮件指令标上 v2。加测结果保留冲突，取值留空，转人工复核。此例单列，不计入下方 32 组。</p>
+<section class="ratio" aria-labelledby="counts">
+<h2 id="counts">复核比例怎么算？</h2>
+<p><b>25 行待复核 ÷ 125 行输出 = 20%</b>。另 100 行已确认。上方的 12 次排列检查单独统计。</p>
+<p class="notes">回归测试包含 32 组模拟资料、214 条摘录。每组只检查板厚、层数、表面处理、阻焊颜色四类字段。32 × 4 − 4 项未提及 ＋ 1 行待分类 = 125 行。待分类行计入复核。</p>
+<p class="notes">18 组含冲突或缺项。预设冲突检出 17/17，未提及项检出 4/4。确认与复核互斥，冲突标记可同时出现在任一类中。</p>
+<details><summary>逐组复算 32 组模拟结果</summary>
+<table class="ledger" aria-label="各组的确认、复核、冲突与未提及项数量">
+<thead><tr><th scope="col">测试情形</th><th scope="col">确认</th><th scope="col">复核</th><th scope="col">冲突</th><th scope="col">未提及</th></tr></thead>
+<tbody><tr><th scope="row"><span>01</span>一致记录</th><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>02</span>重复摘录</th><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>03</span>未指定依据</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>04</span>明确指定文件</th><td>4</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>05</span>指定文件缺失</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>06</span>指令相互矛盾</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>07</span>指定文件内部冲突</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>08</span>指令含糊</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>09</span>上游尚待复核</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>10</span>原文与数值不符</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>11</span>附带公差</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>12</span>同数字不同单位</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>13</span>不同单位等值</th><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>14</span>舍入掩盖差异</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>15</span>下限与标称值</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>16</span>颜色不同</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>17</span>缺出处</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>18</span>取值为空</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>19</span>否定语句</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>20</span>范围外字段</th><td>4</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>21</span>未提层数</th><td>3</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row"><span>22</span>未提阻焊颜色</th><td>3</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row"><span>23</span>仅有指令</th><td>3</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row"><span>24</span>两项冲突</th><td>2</td><td>2</td><td>2</td><td>0</td></tr><tr><th scope="row"><span>25</span>微米字符变体</th><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>26</span>已废止的原文</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>27</span>层数不同</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>28</span>冲突与缺项并存</th><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><th scope="row"><span>29</span>指令尚待复核</th><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row"><span>30</span>数值缺单位</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>31</span>缺原文</th><td>3</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row"><span>32</span>重复的同一指令</th><td>4</td><td>0</td><td>1</td><td>0</td></tr></tbody>
+<tfoot><tr><th scope="row">合计</th><td>100</td><td>25</td><td>17</td><td>4</td></tr></tfoot></table>
+</details></section>
+</main>
+<footer><div>仅演示已提取、已分组的模拟摘录校对。资料和指令均为虚构，页面不解析原文件，不提供工程或生产建议。</div></footer>
+</body>
+</html>
